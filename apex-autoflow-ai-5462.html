@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex AutoFlow AI | 7-Day Lead Conversion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090B; color: #FAFAFA; }
+        h1, h2, h3 { font-family: 'Syne', sans-serif; }
+        .glass { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .emerald-glow { box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.2); }
+        input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; background: #10b981; border-radius: 50%; cursor: pointer; }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30">
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 glass border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-black">A</div>
+                <span class="text-xl font-bold tracking-tighter">APEX<span class="text-emerald-500">AUTO</span></span>
+            </div>
+            <button onclick="toggleModal(true)" class="bg-white text-zinc-950 px-5 py-2 rounded-full text-sm font-semibold hover:bg-emerald-400 transition hover:scale-105 active:scale-95">Book Roadmap</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-32 pb-20 px-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-5xl md:text-7xl font-800 leading-tight mb-6">Stop Losing Leads to <span class="text-emerald-500">Inbox Neglect.</span></h1>
+                <p class="text-zinc-400 text-lg mb-8 max-w-lg">We deploy custom AI agents that qualify, book, and invoice your pipeline 24/7. Fully integrated in 7 days, or you don't pay.</p>
+                <button onclick="toggleModal(true)" class="bg-emerald-500 hover:bg-emerald-400 text-white px-8 py-4 rounded-lg font-bold transition transform hover:scale-105 shadow-lg shadow-emerald-500/20">Book Your 7-Day Roadmap</button>
+                <p class="text-xs text-zinc-600 mt-4">No commitment required. 15-min discovery call.</p>
+                
+                <div class="mt-12 flex gap-8 opacity-40 grayscale hover:grayscale-0 transition duration-500">
+                    <svg class="w-20" viewBox="0 0 100 30" fill="currentColor"><path d="M10 5h20v20H10zM40 5h20v20H40zM70 5h20v20H70z"/></svg>
+                </div>
+            </div>
+
+            <!-- Demo Card -->
+            <div class="glass p-6 rounded-2xl emerald-glow border border-emerald-500/20 relative">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                        <span class="text-xs font-semibold uppercase tracking-wider">Live AI Demo Agent</span>
+                    </div>
+                </div>
+                <div class="bg-zinc-950 p-6 rounded-xl space-y-4 border border-white/5">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-500">AI</div>
+                        <p class="text-sm text-zinc-400 italic">"Thanks for contacting Apex. I see you're interested in lead automation. Shall I schedule a demo for Tuesday?"</p>
+                    </div>
+                    <button id="audioBtn" class="w-full py-3 bg-zinc-800 rounded-lg text-sm hover:bg-emerald-500/10 hover:text-emerald-400 transition border border-white/10 flex items-center justify-center gap-2">
+                        <span>▶</span> Play Audio Response
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ROI Calculator -->
+    <section class="py-20 px-6 bg-zinc-900/50">
+        <div class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-3xl">
+            <h2 class="text-3xl font-bold mb-2">Estimate Your Growth</h2>
+            <p class="text-zinc-500 mb-8">Move the sliders to see your projected monthly revenue lift.</p>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div>
+                        <label class="block mb-2 text-sm text-zinc-400">Monthly Incoming Leads</label>
+                        <input type="range" id="leadSlider" min="10" max="1000" value="200" class="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer">
+                        <span id="leadVal" class="text-xl font-bold mt-2 block">200</span>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm text-zinc-400">Avg. Deal Value ($)</label>
+                        <input type="range" id="dealSlider" min="1000" max="50000" step="1000" value="5000" class="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer">
+                        <span id="dealVal" class="text-xl font-bold mt-2 block">$5,000</span>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center items-center bg-zinc-950 rounded-2xl p-8 border border-white/5">
+                    <span class="text-xs uppercase tracking-widest text-emerald-500 mb-2 font-bold">Projected Monthly Gain</span>
+                    <span id="roiDisplay" class="text-5xl font-bold">$150,000</span>
+                    <span class="text-xs text-zinc-500 mt-2">Based on 15% conversion lift</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="glass p-8 rounded-2xl hover:border-white/20 transition duration-500">
+                <h3 class="text-xl mb-4 font-bold">Starter</h3>
+                <div class="text-3xl font-bold mb-6">$2,999<span class="text-sm text-zinc-500 font-normal">/mo</span></div>
+                <ul class="text-zinc-400 space-y-3 mb-8 text-sm"><li>✓ Lead routing</li><li>✓ Calendar sync</li><li>✓ 24/7 Email follow-up</li></ul>
+                <button onclick="toggleModal(true)" class="w-full py-3 rounded-lg border border-white/10 hover:bg-white hover:text-black transition">Choose Starter</button>
+            </div>
+            <div class="glass p-8 rounded-2xl border-emerald-500/50 shadow-emerald-900/10 shadow-2xl scale-100 md:scale-105">
+                <div class="text-emerald-500 text-[10px] font-bold uppercase tracking-widest mb-2">Most Popular</div>
+                <h3 class="text-xl mb-4 font-bold">Growth</h3>
+                <div class="text-3xl font-bold mb-6">$5,999<span class="text-sm text-zinc-500 font-normal">/mo</span></div>
+                <ul class="text-zinc-400 space-y-3 mb-8 text-sm"><li>✓ Full CRM Automation</li><li>✓ Automated Invoicing</li><li>✓ Voice-AI Integration</li></ul>
+                <button onclick="toggleModal(true)" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-lg font-bold transition">Get Started</button>
+            </div>
+            <div class="glass p-8 rounded-2xl hover:border-white/20 transition duration-500">
+                <h3 class="text-xl mb-4 font-bold">Enterprise</h3>
+                <div class="text-3xl font-bold mb-6">Custom</div>
+                <ul class="text-zinc-400 space-y-3 mb-8 text-sm"><li>✓ Custom Model Training</li><li>✓ Dedicated Success Mgr</li><li>✓ API Access</li></ul>
+                <button onclick="toggleModal(true)" class="w-full py-3 rounded-lg border border-white/10 hover:bg-white hover:text-black transition">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-6 backdrop-blur-sm transition-all duration-300">
+        <div class="bg-zinc-900 p-8 rounded-2xl w-full max-w-md border border-white/10 shadow-2xl animate-in fade-in zoom-in duration-200">
+            <h2 class="text-2xl font-bold mb-6">Book Your Roadmap</h2>
+            <form class="space-y-4" onsubmit="event.preventDefault()">
+                <input type="text" placeholder="Full Name" class="w-full p-3 bg-zinc-800 rounded-lg border border-white/10 focus:border-emerald-500 outline-none transition">
+                <input type="email" placeholder="Work Email" class="w-full p-3 bg-zinc-800 rounded-lg border border-white/10 focus:border-emerald-500 outline-none transition">
+                <input type="text" placeholder="Company Website" class="w-full p-3 bg-zinc-800 rounded-lg border border-white/10 focus:border-emerald-500 outline-none transition">
+                <button onclick="toggleModal(false)" class="w-full py-4 bg-emerald-500 hover:bg-emerald-400 rounded-lg font-bold transition">Confirm Consultation</button>
+            </form>
+            <button onclick="toggleModal(false)" class="mt-6 w-full text-zinc-500 text-sm hover:text-white transition">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // ROI Calculator Logic
+        const calculate = () => {
+            const leads = document.getElementById('leadSlider').value;
+            const dealValue = document.getElementById('dealSlider').value;
+            document.getElementById('leadVal').innerText = parseInt(leads).toLocaleString();
+            document.getElementById('dealVal').innerText = `$${parseInt(dealValue).toLocaleString()}`;
+            const roi = Math.floor(leads * 0.15 * dealValue);
+            document.getElementById('roiDisplay').innerText = `$${roi.toLocaleString()}`;
+        };
+        document.querySelectorAll('input[type=range]').forEach(i => i.addEventListener('input', calculate));
+
+        // Modal Logic
+        const toggleModal = (show) => {
+            const m = document.getElementById('modal');
+            show ? m.classList.remove('hidden') : m.classList.add('hidden');
+        };
+        
+        // Demo Interaction
+        document.getElementById('audioBtn').addEventListener('click', (e) => {
+            const originalText = e.target.innerHTML;
+            e.target.innerHTML = "Processing...";
+            setTimeout(() => {
+                e.target.innerHTML = "✅ Audio Played";
+                setTimeout(() => e.target.innerHTML = originalText, 2000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
