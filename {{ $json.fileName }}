@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex AutoFlow AI | High-Velocity Lead Conversion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090B; color: #FAFAFA; }
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+        .glass { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+        .text-emerald { color: #10B981; text-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+        .glow-border { border: 1px solid rgba(16, 185, 129, 0.2); }
+        input[type=range] { accent-color: #10B981; cursor: pointer; }
+        .spinner { border: 2px solid #10B981; border-top: 2px solid transparent; border-radius: 50%; width: 16px; height: 16px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .hero-gradient { background: radial-gradient(circle at 50% -20%, rgba(16, 185, 129, 0.15), transparent 70%); }
+    </style>
+</head>
+<body class="antialiased hero-gradient">
+
+    <!-- Navbar -->
+    <nav class="container mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="flex items-center gap-2 font-bold text-xl tracking-tighter">
+            <svg class="w-8 h-8 text-emerald-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            APEX
+        </div>
+        <div class="hidden md:flex gap-8 text-sm text-zinc-400">
+            <a href="#" class="hover:text-white transition">Product</a>
+            <a href="#" class="hover:text-white transition">ROI</a>
+            <a href="#" class="hover:text-white transition">Pricing</a>
+        </div>
+        <button id="nav-cta" class="px-4 py-2 text-sm border border-zinc-700 rounded-full hover:bg-zinc-800 transition">Contact Us</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="container mx-auto px-6 py-20 lg:py-24 flex flex-col lg:flex-row items-center gap-12">
+        <div class="lg:w-1/2">
+            <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-6">Stop Losing Leads to <span class="text-emerald">Silence.</span></h1>
+            <p class="text-xl text-zinc-400 mb-8 max-w-lg">We deploy custom AI agents that qualify, book, and invoice your prospects in real-time. Full deployment in 7 days, or we work for free until it’s done.</p>
+            <button id="cta-btn" class="bg-[#10B981] hover:bg-[#059669] text-white px-8 py-4 rounded-lg font-semibold transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:scale-105 active:scale-95">Get Started Now</button>
+            <div class="mt-8 flex items-center gap-4">
+                <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-zinc-700 border-2 border-zinc-900"></div>
+                    <div class="w-8 h-8 rounded-full bg-zinc-600 border-2 border-zinc-900"></div>
+                    <div class="w-8 h-8 rounded-full bg-emerald-700 border-2 border-zinc-900"></div>
+                </div>
+                <p class="text-sm text-zinc-500 font-mono">⚡ 3 Businesses onboarded this week</p>
+            </div>
+        </div>
+        
+        <div class="lg:w-1/2 w-full glass p-6 rounded-2xl shadow-2xl border border-zinc-800">
+            <div class="flex items-center gap-2 mb-4 border-b border-zinc-800 pb-4">
+                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                <span class="text-xs font-mono text-zinc-400">APEX_AI_AGENT_01: ONLINE</span>
+            </div>
+            <div id="chat-window" class="space-y-4 mb-6 h-48 overflow-y-auto pr-2 custom-scrollbar">
+                <div class="text-zinc-400 text-sm animate-pulse">AI: "Hi! Looking for a quote?"</div>
+            </div>
+            <button id="sim-btn" class="w-full py-3 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm transition-colors border border-zinc-700 font-medium">Simulate Inquiry</button>
+        </div>
+    </header>
+
+    <!-- ROI Calculator -->
+    <section class="py-20 bg-black/20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12">Calculate Your Reclaimed Time</h2>
+            <div class="max-w-xl mx-auto glass p-10 rounded-2xl border-zinc-800">
+                <input type="range" id="leadSlider" min="0" max="500" value="50" class="w-full mb-8">
+                <div id="calc-result" class="text-lg text-zinc-300">
+                    You reclaim <span id="hoursSaved" class="text-emerald font-bold text-2xl">12.5</span> hours/week and capture <br>
+                    <span class="text-2xl font-bold text-white">$<span id="revenueSaved">5,000</span></span> in missed revenue.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-20 container mx-auto px-6">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="glass p-8 rounded-xl hover:border-zinc-600 transition">
+                <h3 class="text-xl font-bold">Starter</h3>
+                <p class="text-zinc-500 my-4 text-sm">Automated lead follow-up & basic CRM integration.</p>
+                <div class="text-4xl font-bold mb-6">$499<span class="text-sm text-zinc-500 font-normal">/mo</span></div>
+                <button class="w-full py-2 border border-zinc-700 rounded text-sm">Select Plan</button>
+            </div>
+            <div class="glass p-8 rounded-xl glow-border border-emerald-500/50 relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-emerald-500 text-black text-[10px] font-bold px-3 py-1 rounded-bl-lg">POPULAR</div>
+                <h3 class="text-xl font-bold">Growth</h3>
+                <p class="text-zinc-500 my-4 text-sm">Full conversational AI, automated invoicing & analytics.</p>
+                <div class="text-4xl font-bold mb-6">$999<span class="text-sm text-zinc-500 font-normal">/mo</span></div>
+                <button class="w-full py-2 bg-emerald-600 rounded text-sm font-bold">Select Plan</button>
+            </div>
+            <div class="glass p-8 rounded-xl hover:border-zinc-600 transition">
+                <h3 class="text-xl font-bold">Enterprise</h3>
+                <p class="text-zinc-500 my-4 text-sm">Custom voice models, multi-region & priority support.</p>
+                <div class="text-4xl font-bold mb-6">Custom</div>
+                <button class="w-full py-2 border border-zinc-700 rounded text-sm">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+        <div class="glass w-full max-w-md p-8 rounded-2xl relative border border-zinc-800 shadow-2xl">
+            <button id="close-modal" class="absolute top-4 right-4 text-zinc-500 hover:text-white">✕</button>
+            <h2 class="text-2xl font-bold mb-6">Book Consultation</h2>
+            <form id="contactForm" class="space-y-4">
+                <input type="text" placeholder="Full Name" class="w-full bg-zinc-950 border border-zinc-800 p-3 rounded text-sm focus:border-emerald-500 outline-none" required>
+                <input type="email" placeholder="Work Email" class="w-full bg-zinc-950 border border-zinc-800 p-3 rounded text-sm focus:border-emerald-500 outline-none" required>
+                <button type="submit" class="w-full bg-emerald-600 p-3 rounded font-bold hover:bg-emerald-500 transition-colors">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const modal = document.getElementById('modal');
+        const ctaBtns = [document.getElementById('cta-btn'), document.getElementById('nav-cta')];
+        const closeModal = document.getElementById('close-modal');
+
+        // Modal Logic
+        ctaBtns.forEach(btn => btn.onclick = () => modal.classList.remove('hidden'));
+        closeModal.onclick = () => modal.classList.add('hidden');
+        window.onclick = (e) => { if(e.target === modal) modal.classList.add('hidden'); };
+
+        // Calculator Logic
+        const slider = document.getElementById('leadSlider');
+        const hoursDisplay = document.getElementById('hoursSaved');
+        const revDisplay = document.getElementById('revenueSaved');
+        slider.addEventListener('input', (e) => {
+            const leads = e.target.value;
+            hoursDisplay.textContent = (leads * 0.25).toFixed(1);
+            revDisplay.textContent = (leads * 100).toLocaleString();
+        });
+
+        // Demo Logic
+        document.getElementById('sim-btn').onclick = function() {
+            const chat = document.getElementById('chat-window');
+            chat.innerHTML += '<div class="text-right text-emerald text-sm mb-2">User: Interested in pricing.</div>';
+            chat.scrollTop = chat.scrollHeight;
+            
+            setTimeout(() => {
+                chat.innerHTML += '<div class="text-zinc-400 text-sm">AI: Processing...</div>';
+                chat.scrollTop = chat.scrollHeight;
+            }, 500);
+
+            setTimeout(() => {
+                chat.innerHTML = chat.innerHTML.replace('AI: Processing...', 'AI: Meeting booked for Tuesday at 10AM. Confirmation sent.');
+                chat.scrollTop = chat.scrollHeight;
+            }, 1500);
+        };
+    </script>
+</body>
+</html>
