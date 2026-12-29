@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#09090B] text-[#FAFAFA]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex AutoFlow AI — Your Front Office, Automated.</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090B',
+                        surface: '#18181B',
+                        surfaceBorder: '#27272A',
+                        emeraldAccent: '#10B981',
+                        textPrimary: '#FAFAFA',
+                        textSecondary: '#A1A1AA',
+                    },
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090B; color: #FAFAFA; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Syne', sans-serif; }
+        .glass-panel { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(39, 39, 42, 0.8); }
+        .glow-emerald { box-shadow: 0 0 50px -10px rgba(16, 185, 129, 0.15); }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%; background: #10B981; cursor: pointer; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); margin-top: -8px; transition: transform 0.1s ease; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #27272A; border-radius: 2px; }
+    </style>
+</head>
+<body class="selection:bg-[#10B981] selection:text-black">
+
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-[#10B981]/5 blur-[140px] pointer-events-none rounded-full"></div>
+
+    <header class="fixed top-0 left-0 right-0 z-40 glass-panel border-b border-[#27272A]/50 bg-[#09090B]/80">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#10B981] to-[#047857] flex items-center justify-center shadow-lg shadow-[#10B981]/20">
+                    <svg class="w-5 h-5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight text-[#FAFAFA]">Apex <span class="text-[#10B981]">AutoFlow</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#A1A1AA]">
+                <a href="#demo" class="hover:text-[#FAFAFA] transition-colors">Live Preview</a>
+                <a href="#roi-calculator" class="hover:text-[#FAFAFA] transition-colors">ROI Calculator</a>
+                <a href="#pricing" class="hover:text-[#FAFAFA] transition-colors">Pricing</a>
+            </nav>
+            <button onclick="openModal()" class="relative group overflow-hidden rounded-xl p-[1px] font-semibold text-sm">
+                <span class="absolute inset-0 bg-gradient-to-r from-[#10B981] to-[#34D399]"></span>
+                <span class="relative px-5 py-2.5 rounded-[11px] bg-[#09090B] hover:bg-opacity-0 hover:text-black transition-all flex items-center gap-2">Book 7-Day Sprint</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-32 pb-20">
+        <section class="max-w-7xl mx-auto px-6 pt-12 pb-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18181B] border border-[#27272A] text-xs font-medium text-[#10B981]">
+                        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span> Autonomous AI Workforce v4.2 Live
+                    </div>
+                    <h1 class="font-display font-extrabold text-5xl lg:text-6xl tracking-tight leading-[1.1]">Your Front Office, Automated. <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#10B981] to-[#34D399]">Revenue, Accelerated.</span></h1>
+                    <p class="text-xl text-[#A1A1AA] max-w-xl">We deploy an autonomous AI workforce into your business in 7 days—or you don't pay a dime. Stop missing leads.</p>
+                    <div class="flex gap-4">
+                        <button onclick="openModal()" class="px-8 py-4 rounded-xl bg-[#10B981] text-black font-semibold hover:bg-[#059669] transition-all">Book 7-Day Sprint</button>
+                    </div>
+                </div>
+                <div id="demo" class="lg:col-span-6 glass-panel rounded-3xl p-6 shadow-2xl border border-[#27272A]">
+                    <div class="flex items-center gap-2 pb-6 border-b border-[#27272A] mb-6">
+                        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                    </div>
+                    <div id="chat-container" class="space-y-4 h-[300px] overflow-y-auto mb-6 pr-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-[#10B981]/20 flex items-center justify-center text-[#10B981] text-xs">AI</div>
+                            <div class="bg-[#18181B] border border-[#27272A] rounded-2xl rounded-tl-sm p-4 text-sm">Hello! I'm Apex. Need to book a call?</div>
+                        </div>
+                    </div>
+                    <form id="chat-form" onsubmit="handleChatSubmit(event)" class="relative">
+                        <input type="text" id="chat-input" placeholder="Ask about bookings..." class="w-full bg-[#09090B] border border-[#27272A] rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-[#10B981]">
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="roi-calculator" class="max-w-5xl mx-auto px-6 py-20">
+            <div class="glass-panel rounded-3xl p-12 border border-[#27272A] glow-emerald">
+                <h2 class="font-display font-bold text-4xl text-center mb-12">Calculate Revenue Leak</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium">Leads / Week</span><span id="leads-val" class="font-bold text-[#10B981]">35</span></div>
+                            <input id="lead-slider" type="range" min="5" max="200" value="35" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium">Avg Deal Value</span><span id="deal-val-display" class="font-bold text-[#10B981]">$500</span></div>
+                            <input id="deal-slider" type="range" min="100" max="5000" step="100" value="500" class="w-full">
+                        </div>
+                    </div>
+                    <div class="bg-[#09090B] border border-[#27272A] rounded-2xl p-8 text-center">
+                        <div class="text-xs uppercase text-[#A1A1AA] mb-2">Monthly Revenue Recovery</div>
+                        <div id="rev-output" class="font-display font-bold text-5xl text-[#10B981]">$15,400</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="max-w-7xl mx-auto px-6 py-24">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-panel rounded-3xl p-8 border border-[#27272A]">
+                    <h3 class="text-xl font-bold mb-4">Pilot</h3>
+                    <div class="text-4xl font-bold mb-6">$997</div>
+                    <button onclick="openModal()" class="w-full py-3 rounded-xl border border-[#27272A] hover:bg-[#27272A]">Select</button>
+                </div>
+                <div class="glass-panel rounded-3xl p-8 border-2 border-[#10B981] shadow-2xl relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#10B981] text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase">Popular</div>
+                    <h3 class="text-xl font-bold mb-4">Full-Stack</h3>
+                    <div class="text-4xl font-bold mb-6">$2,497</div>
+                    <button onclick="openModal()" class="w-full py-3 rounded-xl bg-[#10B981] text-black font-bold">Deploy</button>
+                </div>
+                <div class="glass-panel rounded-3xl p-8 border border-[#27272A]">
+                    <h3 class="text-xl font-bold mb-4">Enterprise</h3>
+                    <div class="text-4xl font-bold mb-6">Custom</div>
+                    <button onclick="openModal()" class="w-full py-3 rounded-xl border border-[#27272A] hover:bg-[#27272A]">Contact</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        <div id="modal-content" class="glass-panel w-full max-w-lg rounded-3xl p-8 transform scale-95 transition-all duration-300">
+            <h3 class="font-display text-2xl font-bold mb-6">Book Your Strategy Session</h3>
+            <form onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <input type="text" placeholder="Name" class="w-full bg-[#09090B] border border-[#27272A] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#10B981]">
+                <input type="email" placeholder="Email" class="w-full bg-[#09090B] border border-[#27272A] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#10B981]">
+                <button type="submit" class="w-full py-4 rounded-xl bg-[#10B981] text-black font-bold">Confirm Slot</button>
+            </form>
+            <button onclick="closeModal()" class="mt-4 w-full text-sm text-[#A1A1AA]">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('booking-modal');
+        const modalContent = document.getElementById('modal-content');
+        function openModal() { modal.classList.remove('opacity-0', 'pointer-events-none'); modalContent.classList.replace('scale-95', 'scale-100'); }
+        function closeModal() { modal.classList.add('opacity-0', 'pointer-events-none'); modalContent.classList.replace('scale-100', 'scale-95'); }
+        
+        function updateCalculator() {
+            const leads = parseInt(document.getElementById('lead-slider').value);
+            const deal = parseInt(document.getElementById('deal-slider').value);
+            document.getElementById('leads-val').innerText = leads;
+            document.getElementById('deal-val-display').innerText = '$' + deal;
+            const rev = (leads * 4.33 * 0.3 * deal);
+            document.getElementById('rev-output').innerText = '$' + Math.floor(rev).toLocaleString();
+        }
+        document.getElementById('lead-slider').addEventListener('input', updateCalculator);
+        document.getElementById('deal-slider').addEventListener('input', updateCalculator);
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const container = document.getElementById('chat-container');
+            if(!input.value) return;
+            const msg = document.createElement('div');
+            msg.className = 'flex items-start gap-3 flex-row-reverse';
+            msg.innerHTML = `<div class="bg-[#10B981] text-black rounded-2xl rounded-tr-sm p-4 text-sm">${input.value}</div>`;
+            container.appendChild(msg);
+            input.value = '';
+            setTimeout(() => {
+                const res = document.createElement('div');
+                res.className = 'flex items-start gap-3';
+                res.innerHTML = `<div class="w-8 h-8 rounded-lg bg-[#10B981]/20 flex items-center justify-center text-[#10B981] text-xs">AI</div><div class="bg-[#18181B] border border-[#27272A] rounded-2xl p-4 text-sm">I've processed that. Let's schedule a deep dive.</div>`;
+                container.appendChild(res);
+                container.scrollTop = container.scrollHeight;
+            }, 600);
+        }
+        function handleBookingSubmit(e) { e.preventDefault(); alert('Session requested.'); closeModal(); }
+    </script>
+</body>
+</html>
