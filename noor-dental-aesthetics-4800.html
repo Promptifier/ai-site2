@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Growth | Premium Web Solutions</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #818cf8;
+            --radius: 1rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; }
+        
+        .hero { 
+            padding: 8rem 0 4rem; 
+            text-align: center; 
+            background: radial-gradient(circle at 50% -20%, #4338ca20, transparent 60%);
+        }
+        h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: 1.5rem; line-height: 1.1; }
+        h1 strong { color: var(--primary); }
+        
+        .btn { 
+            background: var(--primary); color: white; padding: 1rem 2rem; border: none; 
+            border-radius: 0.5rem; cursor: pointer; transition: transform 0.2s, background 0.2s; font-weight: 600; font-size: 1rem;
+        }
+        .btn:hover { transform: translateY(-2px); background: var(--accent); }
+        
+        .card { background: var(--card-bg); padding: 2rem; border-radius: var(--radius); transition: transform 0.3s; border: 1px solid #334155; }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+
+        .calc-box { background: #334155; padding: 2rem; border-radius: var(--radius); margin: 2rem 0; text-align: left; }
+        input[type=range] { width: 100%; margin: 1.5rem 0; accent-color: var(--primary); cursor: pointer; }
+
+        .modal-overlay { 
+            position: fixed; inset: 0; background: #000d; display: none; place-items: center; z-index: 100; padding: 1rem;
+        }
+        .modal { background: var(--card-bg); padding: 2rem; border-radius: var(--radius); max-width: 400px; width: 100%; border: 1px solid #475569; }
+
+        details { background: var(--card-bg); padding: 1.5rem; margin-bottom: 1rem; border-radius: 0.5rem; border: 1px solid #334155; }
+        summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        details[open] summary { color: var(--primary); }
+
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header class="container">
+    <div style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.05em;">NEXUS.</div>
+    <button class="btn" onclick="openModal('General Consultation')">Book Now</button>
+</header>
+
+<section class="hero container">
+    <h1>Transforming Ideas Into <strong>Digital Reality</strong></h1>
+    <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem;">High-performance web applications built with precision, speed, and modern architectural standards.</p>
+    <div class="calc-box">
+        <h3>Project Estimator</h3>
+        <input type="range" id="scale" min="1" max="10" value="5">
+        <p>Estimated Development Weeks: <strong><span id="weeks">5</span></strong></p>
+    </div>
+</section>
+
+<section class="container" id="packages">
+    <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem;">Our Packages</h2>
+    <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div class="card">
+            <h3>Starter</h3>
+            <p style="margin: 1rem 0; color: var(--text-muted);">Perfect for landing pages and small business digital presence.</p>
+            <button class="btn" onclick="openModal('Starter Package')">Select Starter</button>
+        </div>
+        <div class="card">
+            <h3>Pro</h3>
+            <p style="margin: 1rem 0; color: var(--text-muted);">Full web application development with custom API integration.</p>
+            <button class="btn" onclick="openModal('Pro Package')">Select Pro</button>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="margin: 5rem 0; padding-bottom: 5rem;">
+    <h2 style="margin-bottom: 2rem;">FAQ</h2>
+    <details><summary>How do we start? <span>+</span></summary><p style="margin-top: 1rem;">Fill the form to book a discovery call and we'll discuss your requirements.</p></details>
+    <details><summary>What is your tech stack? <span>+</span></summary><p style="margin-top: 1rem;">We use modern HTML5, CSS3, and vanilla JavaScript to ensure maximum performance.</p></details>
+</section>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal" id="modal-content">
+        <h2 style="margin-bottom: 1.5rem;">Book Consultation</h2>
+        <form id="bookingForm" onsubmit="handleForm(event)">
+            <input type="text" id="pkgInput" readonly style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 4px; border: 1px solid #475569; background: #0f172a; color: white;">
+            <input type="email" placeholder="Your Email Address" required style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border-radius: 4px; border: 1px solid #475569; background: #0f172a; color: white;">
+            <button type="submit" class="btn" style="width: 100%;">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const slider = document.getElementById('scale');
+    const weeks = document.getElementById('weeks');
+    const modal = document.getElementById('modal');
+    const pkgInput = document.getElementById('pkgInput');
+    const modalContent = document.getElementById('modal-content');
+
+    slider.oninput = () => weeks.innerText = slider.value;
+
+    function openModal(pkg) {
+        pkgInput.value = pkg;
+        modal.style.display = 'grid';
+    }
+
+    function handleForm(e) {
+        e.preventDefault();
+        modalContent.innerHTML = `
+            <div style="text-align: center;">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" style="margin: 0 auto 1rem;">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h2 style="margin-bottom: 0.5rem;">Request Received!</h2>
+                <p style="color: var(--text-muted);">We will contact you shortly.</p>
+            </div>
+        `;
+        setTimeout(() => { 
+            modal.style.display = 'none'; 
+            window.location.reload(); 
+        }, 2500);
+    }
+
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; }
+</script>
+
+</body>
+</html>
