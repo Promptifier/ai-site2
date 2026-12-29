@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Growth | Premium Frontend Strategy</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --card-bg: #141418;
+            --accent: #6366f1;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        .hero { 
+            min-height: 80vh; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 2rem; position: relative;
+            background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0a0a0c 70%);
+        }
+
+        h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: 1rem; letter-spacing: -0.02em; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        
+        .btn { 
+            background: var(--accent); color: white; padding: 0.8rem 1.5rem; border: none; 
+            border-radius: 8px; cursor: pointer; font-weight: 600; transition: var(--transition);
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.2); box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.3); }
+
+        .calc-box { background: var(--card-bg); padding: 2.5rem; border-radius: var(--radius); margin: 3rem 0; border: 1px solid #2d2d3a; }
+        input[type=range] { width: 100%; margin: 1.5rem 0; accent-color: var(--accent); height: 6px; border-radius: 3px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card-bg); padding: 2rem; border-radius: var(--radius); transition: var(--transition); border: 1px solid #2d2d3a; }
+        .card:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 100; backdrop-filter: blur(4px); }
+        .modal { background: var(--card-bg); padding: 2.5rem; border-radius: var(--radius); width: 90%; max-width: 450px; border: 1px solid #2d2d3a; }
+        
+        details { border-bottom: 1px solid #2d2d3a; padding: 1.2rem 0; }
+        summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+        summary::after { content: '+'; font-size: 1.2rem; color: var(--accent); }
+        details[open] summary::after { content: '−'; }
+
+        input[type=email] { width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #2d2d3a; background: #0a0a0c; color: white; margin-bottom: 1rem; }
+
+        @media (max-width: 768px) { .hero { min-height: 60vh; } }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin-bottom: 1.5rem;">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+    </svg>
+    <h1>Scale Your Frontend</h1>
+    <p style="color: var(--text-muted); max-width: 600px; margin-bottom: 2rem;">Enterprise-grade component libraries and performance optimization for growing teams.</p>
+    <button class="btn" onclick="openModal('Full Strategy')">Start Consultation</button>
+</section>
+
+<div class="container">
+    <div class="calc-box">
+        <h3>Conversion Impact Calculator</h3>
+        <input type="range" id="traffic" min="1000" max="100000" value="10000">
+        <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted);">
+            <span>Monthly Traffic: <b id="traffic-val" style="color:white">10,000</b></span>
+            <span>Est. Revenue: <b id="revenue-val" style="color:var(--accent)">$5,000</b></span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Starter</h3>
+            <p style="margin: 1rem 0; color: var(--text-muted);">Perfect for MVPs & small startups looking for speed.</p>
+            <button class="btn" style="background: transparent; border: 1px solid var(--accent);" onclick="openModal('Starter')">Book Now</button>
+        </div>
+        <div class="card">
+            <h3>Pro</h3>
+            <p style="margin: 1rem 0; color: var(--text-muted);">Scale your architecture with advanced design systems.</p>
+            <button class="btn" onclick="openModal('Pro')">Book Now</button>
+        </div>
+    </div>
+
+    <section style="margin-top: 5rem;">
+        <h2 style="margin-bottom: 1rem;">FAQ</h2>
+        <details><summary>Is this a custom implementation?</summary><p style="padding-top: 1rem; color: var(--text-muted);">Yes, every line of code is hand-crafted vanilla JS and CSS to ensure zero overhead.</p></details>
+        <details><summary>Do you offer maintenance?</summary><p style="padding-top: 1rem; color: var(--text-muted);">We offer monthly SLA retainers to ensure your frontend stays performant and bug-free.</p></details>
+    </section>
+</div>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <h2 id="modal-title" style="margin-bottom: 1.5rem;">Book Package</h2>
+        <form id="contact-form">
+            <input type="email" id="email" placeholder="Enter your business email" required>
+            <button type="submit" class="btn" style="width: 100%;">Confirm Booking</button>
+        </form>
+        <div id="confirm-msg" style="display:none; text-align: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" style="margin-bottom: 1rem;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <p>Request received. We will reach out shortly!</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const trafficInput = document.getElementById('traffic');
+    trafficInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        document.getElementById('traffic-val').textContent = parseInt(val).toLocaleString();
+        document.getElementById('revenue-val').textContent = '$' + Math.round(val * 0.5).toLocaleString();
+    });
+
+    const modal = document.getElementById('modal');
+    const form = document.getElementById('contact-form');
+    const msg = document.getElementById('confirm-msg');
+
+    function openModal(pkg) {
+        document.getElementById('modal-title').textContent = "Booking: " + pkg;
+        modal.style.display = "flex";
+        form.style.display = "block";
+        msg.style.display = "none";
+    }
+
+    modal.addEventListener('click', (e) => { if(e.target === modal) modal.style.display = 'none'; });
+
+    form.onsubmit = (e) => {
+        e.preventDefault();
+        form.style.display = 'none';
+        msg.style.display = 'block';
+        setTimeout(() => { modal.style.display = 'none'; }, 2000);
+    };
+</script>
+
+</body>
+</html>
